@@ -1,0 +1,303 @@
+/* --- CSS Variables cho Sáng/Tối --- */
+:root {
+    --bg-color: #f4f4f9;
+    --text-color: #333333;
+    --surface-color: #ffffff;
+    --primary-color: #6200ea;
+    --border-color: #e0e0e0;
+    --card-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    --hover-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+body.dark-mode {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --surface-color: #1e1e1e;
+    --primary-color: #bb86fc;
+    --border-color: #333333;
+    --card-shadow: 0 4px 6px rgba(0,0,0,0.5);
+    --hover-shadow: 0 10px 20px rgba(0,0,0,0.7);
+}
+
+/* --- Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* --- Header --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    background-color: var(--surface-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+/* --- Layout Grid --- */
+.app-container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 2rem;
+    padding: 2rem 5%;
+    min-height: calc(100vh - 80px);
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    background-color: var(--surface-color);
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    align-self: start;
+    position: sticky;
+    top: 2rem;
+}
+
+.search-box {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px 10px 35px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    outline: none;
+}
+
+.search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+.filter-box h3 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.checkbox-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+}
+
+.checkbox-group input {
+    margin-right: 8px;
+}
+
+/* --- Main Content (Grid) --- */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+/* --- Movie Card --- */
+.movie-card {
+    background-color: var(--surface-color);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.movie-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: var(--hover-shadow);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 1rem;
+}
+
+.card-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-info p {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* --- Modal --- */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: var(--surface-color);
+    margin: 5% auto;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 800px;
+    position: relative;
+    box-shadow: var(--hover-shadow);
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: var(--text-color);
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Modal Inner Layout */
+.modal-inner {
+    display: flex;
+    gap: 2rem;
+}
+
+.modal-inner img {
+    width: 250px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.modal-details h2 {
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.modal-details p {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .app-container {
+        grid-template-columns: 1fr; /* Stack sidebar and main content */
+    }
+    .sidebar {
+        position: static;
+    }
+    .modal-inner {
+        flex-direction: column;
+    }
+    .modal-inner img {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+}
+
+/* --- Main Menu --- */
+.main-menu {
+    display: flex;
+    gap: 20px; /* Khoảng cách giữa các mục menu */
+    align-items: center;
+    margin-right: auto; /* Đẩy nút Dark/Light mode sang sát lề phải */
+    margin-left: 30px;  /* Cách tiêu đề một khoảng */
+}
+
+.main-menu a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s ease, transform 0.3s ease;
+    padding: 5px 0;
+    position: relative;
+}
+
+/* Hiệu ứng gạch chân mượt mà khi hover cho các link thường */
+.main-menu a:not(.menu-item)::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.main-menu a:not(.menu-item):hover::after {
+    width: 100%;
+}
+
+.main-menu a:hover {
+    color: var(--primary-color);
+}
+
+/* Kiểu dáng nổi bật riêng cho link Bài tập 34 */
+.main-menu .menu-item {
+    background-color: var(--primary-color);
+    color: #ffffff; /* Giữ chữ màu trắng để nổi bật trên nền màu */
+    padding: 8px 16px;
+    border-radius: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.main-menu .menu-item:hover {
+    background-color: #4500b5; /* Màu đậm hơn khi hover */
+    color: #ffffff;
+    transform: translateY(-2px); /* Hiệu ứng nảy lên nhẹ */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Reponsive cho điện thoại: Ẩn menu hoặc xếp dọc lại nếu màn hình quá nhỏ */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .main-menu {
+        margin: 0;
+        justify-content: center;
+        width: 100%;
+    }
+}
